@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    container_name: aura-greens-backend
+    environment:
+      - DB_PATH=/data/aura_greens.db
+    volumes:
+      - ./backend/data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: aura-greens-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
